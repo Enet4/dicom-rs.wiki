@@ -36,6 +36,24 @@ DICOM validation sets already exist, exactly for the purpose of checking a softw
 
 **Status:** under review
 
+### Improved error handling
+
+Although error types are already statically delimited, errors emerging from this ecosystem currently contain little to no context about where they happened. This is an example of an error value which may emerge when opening a file: ``
+
+Requesting a backtrace is not useful because the error was raised with the `?` operator, without keeping the full backtrace from the origin of the error at the library level. `quick-error` has been originally employed as a means to easily create error types, but for a solution of this scale, it becomes harder to work with and does not contribute to good errors.
+
+This topic proposes changing the error handling to become more informative and organized. A good candidate for this refactor is with the use of [`snafu`](https://crates.io/crates/snafu), as its error handling paradigm scales better and leads to more informative error values.
+
+**Status:** under review
+
+### Logging
+
+Throwing errors in the event of an unexpected situation isn't always ideal, because we may not wish to change the execution flow when they happen. However, still keeping track of what happened may be important. Moreover, for a solution of this scale, it may be useful to inspect the inner workings of certain components.
+
+The DICOM-rs ecosystem should integrate a flexible logging API. An ideal candidate is [`log`](https://crates.io/crates/log), which is lightweight and serves as a façade to any other logging back-end of choice.
+
+**Status:** under review
+
 ### WebAssembly support
 
 The Rust ecosystem presents itself as an excellent ground for targetting WebAssembly, thus enabling solutions to be run on web browsers and many other controlled platforms.
