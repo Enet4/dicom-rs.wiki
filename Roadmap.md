@@ -8,9 +8,9 @@ This roadmap is currently incomplete. If you would like to provide feedback on t
 
 DICOM objects which were either built from scratch or loaded from a file should be easily serialized to disk or another media. This functionality can be tackled in a similar fashion as the reading part:
 
-[x] In the `encoding` crate, the `Encode` trait provides the necessary routines for turning DICOM data primitives and headers into bytes.
-[ ] In the `parser` crate, make it so that data set tokens are serializable through the `Encode` API.
-[ ] In the `object` crate, have a means to turn a DICOM object into a sequence of data set tokens.
+- In the `encoding` crate, the `Encode` trait provides the necessary routines for turning DICOM data primitives and headers into bytes. (Done)
+- In the `parser` crate, make it so that data set tokens are serializable through the `Encode` API. (Not Done)
+- In the `object` crate, have a means to turn a DICOM object into a sequence of data set tokens. (Not Done)
 
 **Status:** planned, under development.
 
