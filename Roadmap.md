@@ -4,16 +4,6 @@ This roadmap is currently incomplete. If you would like to provide feedback on t
 
 ## Functional requirements
 
-### Writing DICOM files
-
-DICOM objects which were either built from scratch or loaded from a file should be easily serialized to disk or another media. This functionality can be tackled in a similar fashion as the reading part:
-
-[x] In the `encoding` crate, the `Encode` trait provides the necessary routines for turning DICOM data primitives and headers into bytes. (Done)
-[x] In the `parser` crate, make it so that data set tokens are serializable through the `Encode` API. (Done)
-[x] In the `object` crate, have a means to turn a DICOM object into a sequence of data set tokens. (Testing!)
-
-**Status:** done, under testing
-
 ### Lazy loading
 
 DICOM files may be very large, and often not all of the contents need to be retrieved and interpreted immediately upon opening the file for reading. As part of this topic, users should be able to partially load the contents of a DICOM file through the same `DicomObject` abstraction. As an example, loading one of the frames of a multi-frame instance should not require loading all frames in memory.
