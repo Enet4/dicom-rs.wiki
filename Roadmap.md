@@ -44,7 +44,7 @@ Requesting a backtrace is not useful because the error was raised with the `?` o
 
 This topic proposes changing the error handling to become more informative and organized. A good candidate for this refactor is with the use of [`snafu`](https://crates.io/crates/snafu), as its error handling paradigm scales better and leads to more informative error values.
 
-**Status:** under review
+**Status:** planned, see #36
 
 ### Logging
 
@@ -52,10 +52,10 @@ Throwing errors in the event of an unexpected situation isn't always ideal, beca
 
 The DICOM-rs ecosystem should integrate a flexible logging API. An ideal candidate is [`log`](https://crates.io/crates/log), which is lightweight and serves as a façade to any other logging back-end of choice.
 
-**Status:** under review
+**Status:** planned, see #49
 
 ### WebAssembly support
 
 The Rust ecosystem presents itself as an excellent ground for targetting WebAssembly, thus enabling solutions to be run on web browsers and many other controlled platforms.
-Future developments for DICOM-rs should seek to retain support for WebAssembly whenever possible and reasonable. When in doubt of whether a certain change may compromise this compatibility, please see the _Rust and WebAssembly_ book. Useful pages are ["Which Crates Will Work Off-the-Shelf with WebAssembly?"](https://rustwasm.github.io/book/reference/which-crates-work-with-wasm.html) and ["How to Add WebAssembly Support to a General-Purpose Crate"](https://rustwasm.github.io/book/reference/add-wasm-support-to-crate.html).
+Future developments for DICOM-rs should seek to retain support for WebAssembly whenever possible and reasonable. Additional capabilities in crates under the project which are not compatible with WebAssembly may be put behind a Cargo feature (see for example the feature named `inventory-registry`). When in doubt of whether a certain change may compromise this compatibility, please see the _Rust and WebAssembly_ book. Useful pages are ["Which Crates Will Work Off-the-Shelf with WebAssembly?"](https://rustwasm.github.io/book/reference/which-crates-work-with-wasm.html) and ["How to Add WebAssembly Support to a General-Purpose Crate"](https://rustwasm.github.io/book/reference/add-wasm-support-to-crate.html).
 
