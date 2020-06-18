@@ -40,7 +40,7 @@ DICOM validation sets already exist, exactly for the purpose of checking a softw
 
 Although error types are already statically delimited, errors emerging from this ecosystem currently contain little to no context about where they happened. This is an example of an error value which may emerge when opening a file: `DataSetSyntax(PrematureEnd)`
 
-Requesting a backtrace is not useful because the error was raised with the `?` operator, without keeping the full backtrace from the origin of the error at the library level. `quick-error` has been originally employed as a means to easily create error types, but for a solution of this scale, it becomes harder to work with and does not contribute to good errors.
+Requesting a backtrace of the current error type is also not useful because the error was raised with the `?` operator, without keeping the full backtrace from the origin of the error at the library level. `quick-error` has been originally employed as a means to easily create error types, but for a solution of this scale, it becomes harder to work with and does not contribute to good errors.
 
 This topic proposes changing the error handling to become more informative and organized. A good candidate for this refactor is with the use of [`snafu`](https://crates.io/crates/snafu), as its error handling paradigm scales better and leads to more informative error values.
 
