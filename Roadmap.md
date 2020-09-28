@@ -22,6 +22,17 @@ The same abstraction may also be applied to similar attributes. Implementations 
 
 **Status:** planned, API is in the design phase.
 
+### Networking and service class implementation
+
+Networking is a crucial aspect of the DICOM standard that DICOM-rs should indeed the cover.
+
+The `ul` component contains low-level utility functions and data types for the upper-layer protocol, thus making way for DICOM-rs to provide usable components in a PACS. However, we have yet to see service class providers (SCPs) and service class users (SCUs) other than `scpproxy`.
+
+There is interest in creating some utility standalone SCPs and SCUs into individual crates under the umbrella of the project.
+Concrete tools will be proposed and developed, which will also help to validate and reiterate on the `ul` component.
+
+**Status:** planned
+
 ### Async API
 
 As DICOM access and manipulation comprises I/O intensive operations for the most part, it is reasonable for DICOM-rs to provide an API which does not block on I/O, which may be achievable through future-based interfaces. While the story on asynchronous Rust is somewhat new, both the futures API and the `async`/`await` syntax are stable. Integrating asynchronous APIs into the existing code base would require understanding which parts should become asynchronous and how to make this integration while keeping the library cohesive and intuitive to use.
@@ -36,16 +47,6 @@ DICOM validation sets already exist, exactly for the purpose of checking a softw
 
 **Status:** under review
 
-### Improved error handling
-
-Although error types are already statically delimited, errors emerging from this ecosystem currently contain little to no context about where they happened. This is an example of an error value which may emerge when opening a file: `DataSetSyntax(PrematureEnd)`
-
-Requesting a backtrace of the current error type is also not useful because the error was raised with the `?` operator, without keeping the full backtrace from the origin of the error at the library level. `quick-error` has been originally employed as a means to easily create error types, but for a solution of this scale, it becomes harder to work with and does not contribute to good errors.
-
-This topic proposes changing the error handling to become more informative and organized. A good candidate for this refactor is with the use of [`snafu`](https://crates.io/crates/snafu), as its error handling paradigm scales better and leads to more informative error values.
-
-**Status:** planned, see #36
-
 ### Logging
 
 Throwing errors in the event of an unexpected situation isn't always ideal, because we may not wish to change the execution flow when they happen. However, still keeping track of what happened may be important. Moreover, for a solution of this scale, it may be useful to inspect the inner workings of certain components.
@@ -56,6 +57,7 @@ The DICOM-rs ecosystem should integrate a flexible logging API. An ideal candida
 
 ### WebAssembly support
 
-The Rust ecosystem presents itself as an excellent ground for targetting WebAssembly, thus enabling solutions to be run on web browsers and many other controlled platforms.
+The Rust ecosystem presents itself as an excellent ground for targeting WebAssembly, thus enabling solutions to be run on web browsers and many other controlled platforms.
 Future developments for DICOM-rs should seek to retain support for WebAssembly whenever possible and reasonable. Additional capabilities in crates under the project which are not compatible with WebAssembly may be put behind a Cargo feature (see for example the feature named `inventory-registry`). When in doubt of whether a certain change may compromise this compatibility, please see the _Rust and WebAssembly_ book. Useful pages are ["Which Crates Will Work Off-the-Shelf with WebAssembly?"](https://rustwasm.github.io/book/reference/which-crates-work-with-wasm.html) and ["How to Add WebAssembly Support to a General-Purpose Crate"](https://rustwasm.github.io/book/reference/add-wasm-support-to-crate.html).
 
+**Status:** planned, although with grounds for improvements
