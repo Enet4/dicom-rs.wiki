@@ -53,7 +53,7 @@ Throwing errors in the event of an unexpected situation isn't always ideal, beca
 
 The DICOM-rs ecosystem should integrate a flexible logging API. An ideal candidate is [`log`](https://crates.io/crates/log), which is lightweight and serves as a façade to any other logging back-end of choice.
 
-**Status:** planned, see #49
+**Status:** planned, see [#49](https://github.com/Enet4/dicom-rs/issues/49)
 
 ### WebAssembly support
 
