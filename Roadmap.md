@@ -20,7 +20,7 @@ Allow for users to abstract away from the raw contents of the _Pixel Data_ attri
 
 The same abstraction may also be applied to similar attributes. Implementations would have to deal with concerns which are specific to the type of image, including modality, window levels, etc.
 
-**Status:** planned, API is in the design phase.
+**Status:** planned, under development, the API will be designed iteratively.
 
 ### Networking and service class implementation
 
@@ -31,7 +31,7 @@ The `ul` component contains low-level utility functions and data types for the u
 There is interest in creating some utility standalone SCPs and SCUs into individual crates under the umbrella of the project.
 Concrete tools will be proposed and developed, which will also help to validate and reiterate on the `ul` component.
 
-**Status:** planned
+**Status:** a baseline is already available via the Association API in `ul`, plus some SCU implementations. More DICOM components may be made available over time.
 
 ### Async API
 
@@ -45,13 +45,13 @@ As DICOM access and manipulation comprises I/O intensive operations for the most
 
 DICOM validation sets already exist, exactly for the purpose of checking a software's compliance with the standard. Not only should one seek to increase test coverage in general, this project should have a test harness on which the outputs of our components would be tested against ground truth. This harness could then be exploited to measure the overall implementation coverage.
 
-**Status:** under review
+**Status:** under review; some integration tests already fetch complete DICOM objects from the third-party `dicom_test_files` package.
 
 ### Logging
 
 Throwing errors in the event of an unexpected situation isn't always ideal, because we may not wish to change the execution flow when they happen. However, still keeping track of what happened may be important. Moreover, for a solution of this scale, it may be useful to inspect the inner workings of certain components.
 
-The DICOM-rs ecosystem should integrate a flexible logging API. An ideal candidate is [`log`](https://crates.io/crates/log), which is lightweight and serves as a façade to any other logging back-end of choice.
+The DICOM-rs ecosystem should integrate a flexible logging API. An ideal candidate would be lightweight and serve as a façade to any other logging back-end of choice.
 
 **Status:** planned, see [#49](https://github.com/Enet4/dicom-rs/issues/49)
 
@@ -60,4 +60,4 @@ The DICOM-rs ecosystem should integrate a flexible logging API. An ideal candida
 The Rust ecosystem presents itself as an excellent ground for targeting WebAssembly, thus enabling solutions to be run on web browsers and many other controlled platforms.
 Future developments for DICOM-rs should seek to retain support for WebAssembly whenever possible and reasonable. Additional capabilities in crates under the project which are not compatible with WebAssembly may be put behind a Cargo feature (see for example the feature named `inventory-registry`). When in doubt of whether a certain change may compromise this compatibility, please see the _Rust and WebAssembly_ book. Useful pages are ["Which Crates Will Work Off-the-Shelf with WebAssembly?"](https://rustwasm.github.io/book/reference/which-crates-work-with-wasm.html) and ["How to Add WebAssembly Support to a General-Purpose Crate"](https://rustwasm.github.io/book/reference/add-wasm-support-to-crate.html).
 
-**Status:** planned, although with grounds for improvements
+**Status:** baseline already available, although with grounds for improvements
