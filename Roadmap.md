@@ -20,13 +20,13 @@ Allow for users to abstract away from the raw contents of the _Pixel Data_ attri
 
 The same abstraction may also be applied to similar attributes. Implementations would have to deal with concerns which are specific to the type of image, including modality, window levels, etc.
 
-**Status:** planned, under development, the API will be designed iteratively.
+**Status:** mostly done, the API will be designed iteratively.
 
 ### Networking and service class implementation
 
-Networking is a crucial aspect of the DICOM standard that DICOM-rs should indeed the cover.
+Networking is a crucial aspect of the DICOM standard that DICOM-rs should indeed cover.
 
-The `ul` component contains low-level utility functions and data types for the upper-layer protocol, thus making way for DICOM-rs to provide usable components in a PACS. However, we have yet to see service class providers (SCPs) and service class users (SCUs) other than `scpproxy`.
+The `ul` component contains low-level utility functions and data types for the upper-layer protocol, thus making way for DICOM-rs to provide usable components in a PACS. However, we have yet to see more service class providers (SCPs) and service class users (SCUs) other than `scpproxy`.
 
 There is interest in creating some utility standalone SCPs and SCUs into individual crates under the umbrella of the project.
 Concrete tools will be proposed and developed, which will also help to validate and reiterate on the `ul` component.
