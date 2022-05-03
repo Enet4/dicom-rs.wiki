@@ -20,7 +20,7 @@ Allow for users to abstract away from the raw contents of the _Pixel Data_ attri
 
 The same abstraction may also be applied to similar attributes. Implementations would have to deal with concerns which are specific to the type of image, including modality, window levels, etc.
 
-**Status:** mostly done, the API will be designed iteratively.
+**Status:** practically done; follow issue #125 for the level of support
 
 ### Networking and service class implementation
 
@@ -37,7 +37,7 @@ Concrete tools will be proposed and developed, which will also help to validate 
 
 As DICOM access and manipulation comprises I/O intensive operations for the most part, it is reasonable for DICOM-rs to provide an API which does not block on I/O, which may be achievable through future-based interfaces. While the story on asynchronous Rust is somewhat new, both the futures API and the `async`/`await` syntax are stable. Integrating asynchronous APIs into the existing code base would require understanding which parts should become asynchronous and how to make this integration while keeping the library cohesive and intuitive to use.
 
-**Status:** under review
+**Status:** planned
 
 ## Non-functional requirements
 
@@ -53,11 +53,11 @@ Throwing errors in the event of an unexpected situation isn't always ideal, beca
 
 The DICOM-rs ecosystem should integrate a flexible logging API. An ideal candidate would be lightweight and serve as a façade to any other logging back-end of choice.
 
-**Status:** planned, see [#49](https://github.com/Enet4/dicom-rs/issues/49)
+**Status:** done, `tracing` is used by crates in the ecosystem
 
 ### WebAssembly support
 
 The Rust ecosystem presents itself as an excellent ground for targeting WebAssembly, thus enabling solutions to be run on web browsers and many other controlled platforms.
 Future developments for DICOM-rs should seek to retain support for WebAssembly whenever possible and reasonable. Additional capabilities in crates under the project which are not compatible with WebAssembly may be put behind a Cargo feature (see for example the feature named `inventory-registry`). When in doubt of whether a certain change may compromise this compatibility, please see the _Rust and WebAssembly_ book. Useful pages are ["Which Crates Will Work Off-the-Shelf with WebAssembly?"](https://rustwasm.github.io/book/reference/which-crates-work-with-wasm.html) and ["How to Add WebAssembly Support to a General-Purpose Crate"](https://rustwasm.github.io/book/reference/add-wasm-support-to-crate.html).
 
-**Status:** baseline already available, although with grounds for improvements
+**Status:** baseline already available, although with grounds for improvements. There are curently no plans to make bindings for other languages.
