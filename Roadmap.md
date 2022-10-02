@@ -31,11 +31,17 @@ The `ul` component contains low-level utility functions and data types for the u
 There is interest in creating some utility standalone SCPs and SCUs into individual crates under the umbrella of the project.
 Concrete tools will be proposed and developed, which will also help to validate and reiterate on the `ul` component.
 
-**Status:** a baseline is already available via the Association API in `ul`, plus some SCU implementations. More DICOM components may be made available over time.
+**Status:** a baseline is already available via the Association API in `ul`, plus some SCU implementations. More DICOM components and abstractions may be made available over time.
 
 ### Async API
 
 As DICOM access and manipulation comprises I/O intensive operations for the most part, it is reasonable for DICOM-rs to provide an API which does not block on I/O, which may be achievable through future-based interfaces. While the story on asynchronous Rust is somewhat new, both the futures API and the `async`/`await` syntax are stable. Integrating asynchronous APIs into the existing code base would require understanding which parts should become asynchronous and how to make this integration while keeping the library cohesive and intuitive to use.
+
+**Status:** planned
+
+### IOD module API
+
+The DICOM object API exposes the contents of a DICOM object as a dynamic dictionary of attributes indexed by their tag. When an application expects objects with a conforming SOP class, the set of attributes expected is usually fixed and known _a priori_. In order to assist these use cases, an IOD module API will define macros that let consumers declare the set of required and optional attributes as Rust structs. The macros will take care of implementing deserialization and serialization from/to a standard DICOM representation.
 
 **Status:** planned
 
@@ -45,7 +51,7 @@ As DICOM access and manipulation comprises I/O intensive operations for the most
 
 DICOM validation sets already exist, exactly for the purpose of checking a software's compliance with the standard. Not only should one seek to increase test coverage in general, this project should have a test harness on which the outputs of our components would be tested against ground truth. This harness could then be exploited to measure the overall implementation coverage.
 
-**Status:** under review; some integration tests already fetch complete DICOM objects from the third-party `dicom_test_files` package.
+**Status:** feedback welcome; some integration tests already fetch complete DICOM objects from the third-party `dicom-test-files` package. A more extensive suite of data-based tests would be beneficial.
 
 ### Logging
 
