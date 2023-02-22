@@ -10,18 +10,6 @@ DICOM files may be very large, and often not all of the contents need to be retr
 
 **Status:** planned, under development.
 
-### Pixel Data abstraction
-
-Allow for users to abstract away from the raw contents of the _Pixel Data_ attribute (which might even be encoded) to obtain a more usable representation. Objects would be able to provide methods which return a multi-dimensional array of pixels, for example. Multiple representations could be possible and should be considered:
-
-- An [`ndarray`](https://crates.io/crates/ndarray) of pixels, to be treated as a generic tensor object.
-- An [`image`](https://crates.io/crates/image) data type, to be used in an image processing and visualization environment. Integration with this crate would facilitate the development of a DICOM image preview tool.
-- Custom, built-in types for any piece of media which could be in a _Pixel Data_ attribute. This might not be ideal, but could perhaps solve certain edge cases.
-
-The same abstraction may also be applied to similar attributes. Implementations would have to deal with concerns which are specific to the type of image, including modality, window levels, etc.
-
-**Status:** practically done; follow issue #125 for the level of support
-
 ### Networking and service class implementation
 
 Networking is a crucial aspect of the DICOM standard that DICOM-rs should indeed cover.
@@ -45,13 +33,17 @@ The DICOM object API exposes the contents of a DICOM object as a dynamic diction
 
 **Status:** planned
 
-## Non-functional requirements
+### Pixel Data abstraction
 
-### Data oriented test harness
+Allow for users to abstract away from the raw contents of the _Pixel Data_ attribute (which might even be encoded) to obtain a more usable representation. Objects would be able to provide methods which return a multi-dimensional array of pixels, for example. Multiple representations could be possible and should be considered:
 
-DICOM validation sets already exist, exactly for the purpose of checking a software's compliance with the standard. Not only should one seek to increase test coverage in general, this project should have a test harness on which the outputs of our components would be tested against ground truth. This harness could then be exploited to measure the overall implementation coverage.
+- An [`ndarray`](https://crates.io/crates/ndarray) of pixels, to be treated as a generic tensor object.
+- An [`image`](https://crates.io/crates/image) data type, to be used in an image processing and visualization environment. Integration with this crate would facilitate the development of a DICOM image preview tool.
+- Custom, built-in types for any piece of media which could be in a _Pixel Data_ attribute. This might not be ideal, but could perhaps solve certain edge cases.
 
-**Status:** feedback welcome; some integration tests already fetch complete DICOM objects from the third-party `dicom-test-files` package. A more extensive suite of data-based tests would be beneficial.
+The same abstraction may also be applied to similar attributes. Implementations would have to deal with concerns which are specific to the type of image, including modality, window levels, etc.
+
+**Status:** practically done; follow issue #125 for the level of support
 
 ### Logging
 
@@ -61,9 +53,19 @@ The DICOM-rs ecosystem should integrate a flexible logging API. An ideal candida
 
 **Status:** done, `tracing` is used by crates in the ecosystem
 
+
+## Non-functional requirements
+
+### Data oriented test harness
+
+DICOM validation sets already exist, exactly for the purpose of checking a software's compliance with the standard. Not only should one seek to increase test coverage in general, this project should have a test harness on which the outputs of our components would be tested against ground truth. This harness could then be exploited to measure the overall implementation coverage.
+
+**Status:** feedback welcome; some integration tests already fetch complete DICOM objects from the third-party `dicom-test-files` package. A more extensive suite of data-based tests would be beneficial.
+
 ### WebAssembly support
 
 The Rust ecosystem presents itself as an excellent ground for targeting WebAssembly, thus enabling solutions to be run on web browsers and many other controlled platforms.
 Future developments for DICOM-rs should seek to retain support for WebAssembly whenever possible and reasonable. Additional capabilities in crates under the project which are not compatible with WebAssembly may be put behind a Cargo feature (see for example the feature named `inventory-registry`). When in doubt of whether a certain change may compromise this compatibility, please see the _Rust and WebAssembly_ book. Useful pages are ["Which Crates Will Work Off-the-Shelf with WebAssembly?"](https://rustwasm.github.io/book/reference/which-crates-work-with-wasm.html) and ["How to Add WebAssembly Support to a General-Purpose Crate"](https://rustwasm.github.io/book/reference/add-wasm-support-to-crate.html).
 
-**Status:** baseline already available, although with grounds for improvements. There are curently no plans to make bindings for other languages.
+**Status:** baseline already available, although with grounds for improvements. There are currently no plans to make bindings for other languages.
+
