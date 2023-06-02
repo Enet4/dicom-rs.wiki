@@ -14,12 +14,14 @@ DICOM files may be very large, and often not all of the contents need to be retr
 
 Networking is a crucial aspect of the DICOM standard that DICOM-rs should indeed cover.
 
-The `ul` component contains low-level utility functions and data types for the upper-layer protocol, thus making way for DICOM-rs to provide usable components in a PACS. However, we have yet to see more service class providers (SCPs) and service class users (SCUs) other than `scpproxy`.
+The `ul` component contains low-level utility functions and data types for the upper-layer protocol, thus making way for DICOM-rs to provide usable components in a PACS. An additional utility in `ul` is the Association API. However, we have yet to see more service class providers (SCPs) and service class users (SCUs), made available not only as tools but also through their own API.
 
-There is interest in creating some utility standalone SCPs and SCUs into individual crates under the umbrella of the project.
-Concrete tools will be proposed and developed, which will also help to validate and reiterate on the `ul` component.
+There is interest in:
+- Writing common abstractions for building application entities with a specific purpose, including easier presentation context negotiation and command data set construction.
+- Creating standalone SCPs and SCUs into individual crates under the umbrella of the project, to exist both with a command line interface and a programming interface.
+   - Currently available are `dicom-storescu`, `dicom-storescp`, and `dicom-findscu`, but only as command line tools.
 
-**Status:** a baseline is already available via the Association API in `ul`, plus some SCU implementations. More DICOM components and abstractions may be made available over time.
+**Status:** planned, under development
 
 ### Async API
 
@@ -43,7 +45,7 @@ Allow for users to abstract away from the raw contents of the _Pixel Data_ attri
 
 The same abstraction may also be applied to similar attributes. Implementations would have to deal with concerns which are specific to the type of image, including modality, window levels, etc.
 
-**Status:** practically done; follow issue #125 for the level of support
+**Status:** ✅ practically done; follow issue #125 for the level of support
 
 ### Logging
 
@@ -51,8 +53,14 @@ Throwing errors in the event of an unexpected situation isn't always ideal, beca
 
 The DICOM-rs ecosystem should integrate a flexible logging API. An ideal candidate would be lightweight and serve as a façade to any other logging back-end of choice.
 
-**Status:** done, `tracing` is used by crates in the ecosystem
+**Status:** ✅ done, `tracing` is used by crates in the ecosystem
 
+### WebAssembly support
+
+The Rust ecosystem presents itself as an excellent ground for targeting WebAssembly, thus enabling solutions to be run on web browsers and many other controlled platforms.
+Future developments for DICOM-rs should seek to retain support for WebAssembly whenever possible and reasonable. Additional capabilities in crates under the project which are not compatible with WebAssembly may be put behind a Cargo feature (see for example the feature named `inventory-registry`). When in doubt of whether a certain change may compromise this compatibility, please see the _Rust and WebAssembly_ book. Useful pages are ["Which Crates Will Work Off-the-Shelf with WebAssembly?"](https://rustwasm.github.io/book/reference/which-crates-work-with-wasm.html) and ["How to Add WebAssembly Support to a General-Purpose Crate"](https://rustwasm.github.io/book/reference/add-wasm-support-to-crate.html).
+
+**Status:** ✅ already available, with room for improvement.
 
 ## Non-functional requirements
 
@@ -60,12 +68,5 @@ The DICOM-rs ecosystem should integrate a flexible logging API. An ideal candida
 
 DICOM validation sets already exist, exactly for the purpose of checking a software's compliance with the standard. Not only should one seek to increase test coverage in general, this project should have a test harness on which the outputs of our components would be tested against ground truth. This harness could then be exploited to measure the overall implementation coverage.
 
-**Status:** feedback welcome; some integration tests already fetch complete DICOM objects from the third-party `dicom-test-files` package. A more extensive suite of data-based tests would be beneficial.
-
-### WebAssembly support
-
-The Rust ecosystem presents itself as an excellent ground for targeting WebAssembly, thus enabling solutions to be run on web browsers and many other controlled platforms.
-Future developments for DICOM-rs should seek to retain support for WebAssembly whenever possible and reasonable. Additional capabilities in crates under the project which are not compatible with WebAssembly may be put behind a Cargo feature (see for example the feature named `inventory-registry`). When in doubt of whether a certain change may compromise this compatibility, please see the _Rust and WebAssembly_ book. Useful pages are ["Which Crates Will Work Off-the-Shelf with WebAssembly?"](https://rustwasm.github.io/book/reference/which-crates-work-with-wasm.html) and ["How to Add WebAssembly Support to a General-Purpose Crate"](https://rustwasm.github.io/book/reference/add-wasm-support-to-crate.html).
-
-**Status:** baseline already available, although with grounds for improvements. There are currently no plans to make bindings for other languages.
+**Status:** 🗒️ feedback welcome; some integration tests already fetch complete DICOM objects from the third-party `dicom-test-files` package, which can be extended to provide more DICOM test files. A more extensive suite of data-based tests would be beneficial.
 
