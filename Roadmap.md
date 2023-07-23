@@ -1,6 +1,6 @@
 This page contains a set of functionalities and other requirements which are either planned or under review for the DICOM-rs project. While a reasonable order of importance is sometimes hard to establish, a best effort is made to keep these topics in descending order of priority.
 
-This roadmap is currently incomplete. If you would like to provide feedback on the contents or structure of the page, please feel free to [file an issue](https://github.com/Enet4/dicom-rs/issues/new).
+This roadmap is currently incomplete. If you would like to provide feedback on the contents or structure of the page, please feel free to [file an issue](https://github.com/Enet4/dicom-rs/issues/new) or create a [discussion thread](https://github.com/Enet4/dicom-rs/discussions/new/choose).
 
 ## Functional requirements
 
