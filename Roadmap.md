@@ -8,7 +8,7 @@ This roadmap is currently incomplete. If you would like to provide feedback on t
 
 DICOM files may be very large, and often not all of the contents need to be retrieved and interpreted immediately upon opening the file for reading. As part of this topic, users should be able to partially load the contents of a DICOM file through the same `DicomObject` abstraction. As an example, loading one of the frames of a multi-frame instance should not require loading all frames in memory.
 
-**Status:** planned, under development. See the collector API for an alternative.
+**Status:** planned, under development. See the [collector API](https://docs.rs/dicom-object/latest/dicom_object/collector/index.html) for an alternative.
 
 ### Networking and service class implementation
 
