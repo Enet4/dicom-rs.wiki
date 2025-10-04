@@ -8,4 +8,4 @@ Please see the [latest DICOM-rs roadmap here](https://github.com/Enet4/dicom-rs/
 
 Please have a look at the roadmap and look into existing issues to provide feedback. If you are interested in contributing with code, please reach out through the issue tracker first.
 
-You can also have a chat at the official [Gitter room](https://gitter.im/dicom-rs/community).
+You can also have a chat at the official [Zulip site](https://dicom-rs.zulipchat.com).
