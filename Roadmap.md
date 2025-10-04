@@ -27,7 +27,7 @@ There is interest in:
 
 The DICOM object API exposes the contents of a DICOM object as a dynamic dictionary of attributes indexed by their tag. When an application expects objects with a conforming SOP class, the set of attributes expected is usually fixed and known _a priori_. In order to assist these use cases, an IOD module API will define macros that let consumers declare the set of required and optional attributes as Rust structs. The macros will take care of implementing deserialization and serialization from/to a standard DICOM representation.
 
-**Status:** planned
+**Status:** planned, with some proofs of concept available 
 
 ### Async API
 
