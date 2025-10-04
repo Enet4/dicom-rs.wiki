@@ -1,6 +1,6 @@
 This page contains a set of functionalities and other requirements which are either planned or under review for the DICOM-rs project. While a reasonable order of importance is sometimes hard to establish, a best effort is made to keep these topics in descending order of priority.
 
-This roadmap is currently incomplete. If you would like to provide feedback on the contents or structure of the page, please feel free to [file an issue](https://github.com/Enet4/dicom-rs/issues/new) or create a [discussion thread](https://github.com/Enet4/dicom-rs/discussions/new/choose).
+This roadmap is a living document. If you would like to provide feedback on the contents or structure of the page, please feel free to [file an issue](https://github.com/Enet4/dicom-rs/issues/new), create a [discussion thread](https://github.com/Enet4/dicom-rs/discussions/new/choose), or have a chat on [Zulip](https://dicom-rs.zulipchat.com).
 
 ## Functional requirements
 
@@ -28,6 +28,12 @@ There is interest in:
 The DICOM object API exposes the contents of a DICOM object as a dynamic dictionary of attributes indexed by their tag. When an application expects objects with a conforming SOP class, the set of attributes expected is usually fixed and known _a priori_. In order to assist these use cases, an IOD module API will define macros that let consumers declare the set of required and optional attributes as Rust structs. The macros will take care of implementing deserialization and serialization from/to a standard DICOM representation.
 
 **Status:** planned, with some proofs of concept available 
+
+### DICOMWeb
+
+A lot of what can be found in the project is focused on DICOM-encoded data, whether in standard DICOM files or in network payloads over the upper layer protocol. However, it is understood that many medical systems nowadays are Web-ready and would sometimes even rather prefer DICOMWeb over the old-school DIMSE message exchange.
+
+**Status:** Web client implementations are already available outside the DICOM-rs umbrella, such as [dicomweb-rs by mbits imaging](https://github.com/mbits-imaging/dicomweb-rs). The `dicom-json` crate may also help create your own DICOMWeb services.
 
 ### Async API
 
